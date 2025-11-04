@@ -1,0 +1,179 @@
+/* 🌟 Navbar Layout */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(21, 228, 59, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* Centered Logo */
+.navbar-center .logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00bfff, #22c55e, #ff6600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+  white-space: nowrap;
+}
+
+/* Right Side (Links) */
+.navbar-right {
+  position: absolute;
+  right: 60px;
+}
+
+.navbar-right ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-right ul li a {
+  text-decoration: none;
+  color: rgb(223, 111, 46);
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar-right ul li a:hover {
+  color: #00bfff;
+}
+
+.navbar-right ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #00bfff;
+  transition: width 0.3s ease;
+}
+
+.navbar-right ul li a:hover::after {
+  width: 100%;
+}
+
+/* Active Section Highlight */
+.navbar-right ul li a.active {
+  color: #00bfff;
+}
+.navbar-right ul li a.active::after {
+  width: 100%;
+  background: #00bfff;
+  box-shadow: 0 0 6px #00bfff;
+}
+
+/* ✨ Shining animation for your name */
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🍔 Hamburger Icon */
+.hamburger {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #00bfff, #ff6600);
+  border-radius: 3px;
+  transition: all 0.4s ease;
+}
+
+/* Animation for open state */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(7px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-7px);
+}
+
+/* 📱 Responsive Navbar for Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+    padding: 10px 20px;
+  }
+
+  .navbar-right {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: rgba(31, 31, 29, 0.897);
+    text-align: center;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.4s ease;
+  }
+
+  .navbar-right.open {
+    height: 260px;
+  }
+
+  .navbar-right ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* ✅ Make all sections mobile friendly */
+@media (max-width: 768px) {
+  section {
+    padding: 60px 20px !important;
+    text-align: center;
+  }
+
+  .skills-grid,
+  .education-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .hero-content {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .hero .code-box pre {
+    font-size: 13px;
+    overflow-x: auto;
+  }
+}
+
