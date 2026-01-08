@@ -156,7 +156,7 @@ function App() {
       />
       <h3>GitHub</h3>
       <a
-        href="github.com/hmpunithgowda"
+        href="https://github.com/hmpunithgowda"
         target="_blank"
         rel="noopener noreferrer"
       >
